@@ -2,6 +2,8 @@ import { Navigate, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useAppState } from '../lib/useAppState'
 import { supabase } from '../lib/supabase'
+import { useIsMobile } from '../lib/useIsMobile'
+import MobileNav from './MobileNav'
 
 const NAV = [
   { to: '/swipe', label: 'Deck', icon: '▣' },
@@ -14,6 +16,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation()
   const { isDemo, displayName } = useAppState()
   const minimal = ['/', '/login', '/onboarding'].includes(location.pathname)
+  const mobile = useIsMobile()
 
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
   useEffect(() => {
@@ -27,9 +30,17 @@ export default function AppShell({ children }: { children: ReactNode }) {
   if (!isDemo && location.pathname !== '/' && location.pathname !== '/login') {
     if (signedIn === null) return <main className="app-background"><p className="loading-mark">Checking sign-in…</p></main>
     if (!signedIn) return <Navigate to="/login" replace />
-    if (!['/swipe', '/for-you', '/liked', '/dna', '/onboarding', '/profile'].includes(location.pathname)) return <Navigate to="/swipe" replace />
+    if (!['/swipe', '/for-you', '/liked', '/dna', '/onboarding', '/profile', '/settings'].includes(location.pathname)) return <Navigate to="/swipe" replace />
   }
   if (minimal) return <div className="app-background">{children}</div>
+  if (mobile) {
+    return (
+      <div className="app-background m-shell">
+        <main className="app-main m-main">{children}</main>
+        <MobileNav />
+      </div>
+    )
+  }
 
   return (
     <div className="app-background">

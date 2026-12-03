@@ -61,14 +61,14 @@ export default function LikedFoodsPage() {
   const foods = isDemo ? likedFoods : liveFoods
   return (
     <section className="page-wrap">
-      <PageHeader eyebrow="Your collection" title="Liked foods" description="Dishes you saved for later." />
+      <PageHeader eyebrow="Your collection" title="Swipe History" description="Dishes you saved for later." />
       {loadError ? <><p role="alert">Could not load your liked dishes.</p><button onClick={() => setAttempt(value => value + 1)}>Try again</button></>
         : foods === null ? <p className="loading-mark">Loading your liked dishes…</p>
         : <PaperPanel className="liked-panel">
           {foods.length ? foods.map(food => (
             <article className="liked-row" key={food.id}>
               <FoodImage food={food} size="small" />
-              <div className="liked-copy"><h2>{food.name.replace(/^Mock /, '')}</h2><span className="saved-label">♡ Saved</span><DishDetails food={food} /></div>
+              <div className="liked-copy"><h2>{food.name.replace(/^Mock /, '')}</h2>{'dining_hall_names' in food && Array.isArray(food.dining_hall_names) && food.dining_hall_names.length ? <p className="liked-hall">{food.dining_hall_names.join(', ')}</p> : null}<span className="saved-label">♡ Saved</span><DishDetails food={food} /></div>
               <button className="remove-button" disabled={pending} onClick={() => void remove(food)} aria-label={isDemo ? `Remove ${food.name} from saved foods` : `Change ${food.name} to a pass`} title={isDemo ? 'Remove from saved' : 'Change to pass'}>×</button>
             </article>
           )) : <div className="empty-state"><span className="empty-icon">♡</span><h2>No saved dishes yet</h2><p>Swipe right on a dish to start your collection.</p></div>}
