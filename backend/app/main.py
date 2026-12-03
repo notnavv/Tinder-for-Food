@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api import deck, food_dna, health, recommendations
+from app.api import cron, deck, food_dna, health, recommendations
 from app.core.config import get_settings
 
 app = FastAPI(title="Tinder for Food ML API", version=__version__)
@@ -24,3 +24,4 @@ app.include_router(health.router)
 app.include_router(deck.router)
 app.include_router(recommendations.router)
 app.include_router(food_dna.router)
+app.include_router(cron.router)

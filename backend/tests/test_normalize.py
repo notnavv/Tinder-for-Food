@@ -59,3 +59,7 @@ def test_every_icon_on_the_saved_pages_is_known():
     ]  # fmt: skip
     for title in seen:
         assert classify_icons([title])[3] == [], f"{title} should be recognised"
+
+
+def test_quick_service_all_day_menu():
+    assert normalize_meal_period("allday") == "all_day"

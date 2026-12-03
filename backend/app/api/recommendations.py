@@ -15,7 +15,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from app.core.auth import CurrentUserId
 from app.core.config import REPO_ROOT, get_settings
-from app.core.halls import RESIDENTIAL_HALLS
+from app.core.halls import DINING_HALLS
 from app.core.supabase_client import get_supabase
 from app.ml.content_based import ContentBasedRecommender
 from app.schemas.contracts import DiningHallSlug, MealPeriod, ModelName, RecommendationItem, RecommendationsResponse
@@ -74,12 +74,14 @@ def get_recommendations(
         menu = menu.eq("dining_hall_slug", dining_hall)
     if meal_period:
         menu = menu.eq("meal_period", meal_period)
-    halls = {hall.slug: hall.name for hall in RESIDENTIAL_HALLS}
+    halls = {hall.slug: hall.name for hall in DINING_HALLS}
     appearances = defaultdict(list)
     for row in menu.execute().data:
         if (row["station"] or "").strip().lower() in COMPONENT_STATIONS:
             continue
-        appearances[row["food_id"]].append({**row, "dining_hall_name": halls[row["dining_hall_slug"]]})
+        appearances[row["food_id"]].append(
+            {**row, "dining_hall_name": halls.get(row["dining_hall_slug"], row["dining_hall_slug"])}
+        )
     if not appearances:
         return response
 

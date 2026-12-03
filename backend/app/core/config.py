@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     use_mock_data: bool = True
     allow_ucla_scraping: bool = False
+    # set this on vercel so only the cron job can hit /cron/ingest-menus
+    cron_secret: str = ""
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -15,9 +15,12 @@ export type MealPeriod =
   | 'lunch'
   | 'dinner'
   | 'extended_dinner'
+  | 'all_day'
   | 'late_night'
 
-export type DiningHallSlug = 'bruin-plate' | 'de-neve' | 'epicuria-covel' | 'feast-rieber'
+export type DiningHallSlug =
+  | 'bruin-plate' | 'de-neve' | 'epicuria-covel' | 'feast-rieber'
+  | 'bruin-cafe' | 'cafe-1919' | 'epicuria-ackerman' | 'rendezvous' | 'the-drey' | 'the-study'
 
 export type ModelName = 'popularity' | 'content' | 'collaborative'
 

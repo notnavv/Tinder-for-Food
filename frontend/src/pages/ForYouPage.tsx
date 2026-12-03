@@ -12,6 +12,12 @@ const HALLS: Record<DiningHallSlug, string> = {
   'de-neve': 'De Neve Dining',
   'epicuria-covel': 'Epicuria at Covel',
   'feast-rieber': 'Feast at Rieber',
+  'bruin-cafe': 'Bruin Café',
+  'cafe-1919': 'Café 1919',
+  'epicuria-ackerman': 'Epicuria at Ackerman',
+  'rendezvous': 'Rendezvous',
+  'the-drey': 'The Drey',
+  'the-study': 'The Study at Hedrick',
 }
 
 export default function ForYouPage() {

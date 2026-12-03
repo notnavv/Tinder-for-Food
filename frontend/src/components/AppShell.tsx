@@ -1,7 +1,7 @@
 import { Navigate, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useAppState } from '../lib/useAppState'
-import { canLeaveDemo, leaveDemo, supabase } from '../lib/supabase'
+import { supabase } from '../lib/supabase'
 
 const NAV = [
   { to: '/swipe', label: 'Deck', icon: '▣' },
@@ -38,7 +38,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
           <NavLink to="/swipe" className="brand-mark" aria-label="Tinder for Food home">TFF<span>·</span></NavLink>
           <div className="topbar-actions">
             {isDemo && <span className="demo-pill">Demo mode</span>}
-            {canLeaveDemo && <button type="button" className="text-button" onClick={leaveDemo}>Exit demo</button>}
             <NavLink to="/profile" className="avatar-link" aria-label="Open profile">{displayName.slice(0, 1).toUpperCase()}</NavLink>
           </div>
         <nav className="bottom-nav" aria-label="Main navigation">

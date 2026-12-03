@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { DemoNotice, PageHeader, PaperPanel, PrimaryButton, SecondaryButton } from '../components/ui'
-import { enterDemo, supabase, USE_MOCKS } from '../lib/supabase'
+import { supabase, USE_MOCKS } from '../lib/supabase'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -27,7 +27,7 @@ export default function LoginPage() {
     setError(null)
     setNotice(null)
     if (USE_MOCKS || !supabase) {
-      setNotice('Choose Exit demo to use your account.')
+      setNotice('Sign-in is unavailable in local mock mode.')
       return
     }
     setBusy(true)
@@ -61,7 +61,7 @@ export default function LoginPage() {
   async function resetPassword() {
     setError(null)
     if (USE_MOCKS || !supabase) {
-      setNotice('Password reset is unavailable in demo mode. Continue in demo mode to explore the app.')
+      setNotice('Password reset is unavailable in local mock mode.')
       return
     }
     if (!email) {
@@ -95,7 +95,6 @@ export default function LoginPage() {
         setError(null)
         setNotice(null)
       }}>{mode === 'signin' ? 'Create an account' : 'Back to sign in'}</SecondaryButton>}
-      <button className="demo-entry" onClick={enterDemo}>Continue in demo mode</button>
     </section>
   )
 }

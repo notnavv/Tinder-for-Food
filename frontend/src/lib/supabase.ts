@@ -10,19 +10,8 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
  */
 export const supabase: SupabaseClient | null = url && anonKey ? createClient(url, anonKey) : null
 
-function demoOverride() {
-  try { return sessionStorage.getItem('tff-demo') === 'true' } catch { return false }
-}
-export const USE_MOCKS = demoOverride() || import.meta.env.VITE_USE_MOCKS === 'true' || !supabase
+// demo mode was removed, clear the old flag so nobody gets stuck in it
+try { sessionStorage.removeItem('tff-demo') } catch { /* storage disabled */ }
 
-export function enterDemo() {
-  sessionStorage.setItem('tff-demo', 'true')
-  window.location.assign('/onboarding')
-}
-
-export function leaveDemo() {
-  sessionStorage.removeItem('tff-demo')
-  window.location.assign('/login')
-}
-
-export const canLeaveDemo = demoOverride() && import.meta.env.VITE_USE_MOCKS !== 'true' && Boolean(supabase)
+// local dev only: mock data when VITE_USE_MOCKS=true or there are no supabase keys
+export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true' || !supabase

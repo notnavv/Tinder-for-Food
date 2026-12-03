@@ -14,7 +14,7 @@ ALLERGENS = {
 
 CARBON_FOOTPRINT = {"low", "high"}
 
-MEAL_PERIODS = {"breakfast", "brunch", "lunch", "dinner", "extended_dinner", "late_night"}
+MEAL_PERIODS = {"breakfast", "brunch", "lunch", "dinner", "extended_dinner", "late_night", "all_day"}
 
 # Team-assigned labels (UCLA doesn't publish these). Agree on the final lists
 # as a team; keep them short so Food DNA has enough swipes per value to mean something.
