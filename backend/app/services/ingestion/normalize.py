@@ -17,8 +17,13 @@ def to_key(raw: str) -> str:
     return raw.strip().lower().replace(" ", "_").replace("-", "_")
 
 
+# quick service pages call their menu "allday"
+MEAL_ALIASES = {"allday": "all_day"}
+
+
 def normalize_meal_period(raw: str) -> str:
     meal = to_key(raw)
+    meal = MEAL_ALIASES.get(meal, meal)
 
     if meal not in MEAL_PERIODS:
         raise ValueError(f"Unknown meal period: {raw!r}")

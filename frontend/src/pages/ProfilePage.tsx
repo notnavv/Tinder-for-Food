@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHeader, PaperPanel, PrimaryButton } from '../components/ui'
-import { canLeaveDemo, leaveDemo, supabase } from '../lib/supabase'
+import { supabase } from '../lib/supabase'
 import { useAppState } from '../lib/useAppState'
 
 export default function ProfilePage() {
@@ -48,7 +48,6 @@ export default function ProfilePage() {
       <div className="account-actions">
         {isDemo ? <>
           <button className="back-link" onClick={() => { resetDemo(); setDraft(undefined); setFeedback(undefined) }}>Reset demo data</button>
-          {canLeaveDemo && <button className="back-link" onClick={leaveDemo}>Exit demo</button>}
         </> : <button className="back-link" onClick={() => { void supabase?.auth.signOut() }}>Sign out</button>}
       </div>
     </section>

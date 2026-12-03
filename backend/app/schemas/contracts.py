@@ -9,8 +9,11 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-MealPeriod = Literal["breakfast", "brunch", "lunch", "dinner", "extended_dinner", "late_night"]
-DiningHallSlug = Literal["bruin-plate", "de-neve", "epicuria-covel", "feast-rieber"]
+MealPeriod = Literal["breakfast", "brunch", "lunch", "dinner", "extended_dinner", "late_night", "all_day"]
+DiningHallSlug = Literal[
+    "bruin-plate", "de-neve", "epicuria-covel", "feast-rieber",
+    "bruin-cafe", "cafe-1919", "epicuria-ackerman", "rendezvous", "the-drey", "the-study",
+]  # fmt: skip
 ModelName = Literal["popularity", "content", "collaborative"]
 
 
