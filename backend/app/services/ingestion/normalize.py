@@ -8,7 +8,16 @@ Unknown icon titles: keep going, but add a warning to the IngestionReport.
 
 """
 
+import re
+
 from app.core.vocab import ALLERGENS, DIETARY_TAGS, MEAL_PERIODS
+
+# some stations put the day in front, like "Wed - Italian Sausage Sandwich"
+DAY_PREFIX = re.compile(r"^(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)[a-z]*\s+-\s+", re.IGNORECASE)
+
+
+def clean_dish_name(raw: str) -> str:
+    return DAY_PREFIX.sub("", raw.strip()).strip()
 
 
 def to_key(raw: str) -> str:

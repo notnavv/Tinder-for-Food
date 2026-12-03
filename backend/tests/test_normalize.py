@@ -5,7 +5,7 @@ Run from backend/:  pytest tests/test_normalize.py -q
 
 import pytest
 
-from app.services.ingestion.normalize import classify_icons, normalize_meal_period
+from app.services.ingestion.normalize import classify_icons, clean_dish_name, normalize_meal_period
 
 
 # ---------- normalize_meal_period ----------
@@ -63,3 +63,17 @@ def test_every_icon_on_the_saved_pages_is_known():
 
 def test_quick_service_all_day_menu():
     assert normalize_meal_period("allday") == "all_day"
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Wed - Italian Sausage Sandwich", "Italian Sausage Sandwich"),
+        ("Thu - Lasagna Bolognese", "Lasagna Bolognese"),
+        ("Sun-Dried Tomato Pesto", "Sun-Dried Tomato Pesto"),
+        ("Sunday Brunch Waffles", "Sunday Brunch Waffles"),
+        ("Chicken Tikka Masala", "Chicken Tikka Masala"),
+    ],
+)
+def test_clean_dish_name(raw, expected):
+    assert clean_dish_name(raw) == expected

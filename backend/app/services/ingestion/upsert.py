@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 
 from app.core.supabase_client import get_supabase
 from app.services.ingestion.models import IngestionReport, ParsedMenuItem
-from app.services.ingestion.normalize import classify_icons, normalize_meal_period
+from app.services.ingestion.normalize import classify_icons, clean_dish_name, normalize_meal_period
 
 
 def upsert_menu_items(items: list[ParsedMenuItem], report: IngestionReport) -> None:
@@ -27,7 +27,7 @@ def upsert_menu_items(items: list[ParsedMenuItem], report: IngestionReport) -> N
         foods[key] = {
             "source_type": item.source_type,
             "source_id": item.source_id,
-            "name": item.name,
+            "name": clean_dish_name(item.name),
             "allergens": allergens,
             "dietary_tags": diets,
             "carbon_footprint": carbon,
