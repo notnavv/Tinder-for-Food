@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FoodImage, PaperPanel, SectionLabel } from '../components/ui'
 import { useAppState } from '../lib/useAppState'
+import GuestButton from '../components/GuestButton'
 
 export default function HomePage() {
   const { foods, isDemo } = useAppState()
@@ -13,6 +14,7 @@ export default function HomePage() {
       {pick && <PaperPanel className="today-card"><span className="strip-label">Today’s pick</span><FoodImage food={pick} /><h2>Find your next favorite</h2><p>Swipe to discover a dish you love</p></PaperPanel>}
       <Link className="primary-button button-link full-width" to={isDemo ? "/onboarding" : "/login"}>Get started</Link>
       <Link className="signin-prompt" to="/login">Already have an account? <span>Sign in</span></Link>
+      <GuestButton />
     </section>
   )
 }

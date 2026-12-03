@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase'
 import { useAppState } from '../lib/useAppState'
 
 export default function ProfilePage() {
-  const { displayName, email, saveProfile, resetDemo, isDemo } = useAppState()
+  const { displayName, email, saveProfile, resetDemo, isDemo, isGuest } = useAppState()
   const [draft, setDraft] = useState<string>()
   const [feedback, setFeedback] = useState<'saving' | 'saved' | 'error'>()
   const name = draft ?? displayName
@@ -39,7 +39,7 @@ export default function ProfilePage() {
         </label>
         <div className="m-profile-row">
           <span>Email:</span>
-          <span className="m-profile-field"><span>{isDemo ? 'saved on this device' : email}</span></span>
+          <span className="m-profile-field"><span>{isDemo ? 'saved on this device' : isGuest ? 'guest, no email' : email}</span></span>
         </div>
         <Link className="m-profile-row m-profile-link" to="/liked">Go to swipe history for more</Link>
         {name.trim() !== displayName && <PrimaryButton className="m-small-button" disabled={feedback === 'saving'}>{feedback === 'saving' ? 'Saving…' : 'Save changes'}</PrimaryButton>}
@@ -49,7 +49,11 @@ export default function ProfilePage() {
       <div className="account-actions m-account-actions">
         {isDemo
           ? <button className="back-link" onClick={() => { resetDemo(); setDraft(undefined); setFeedback(undefined) }}>Reset demo data</button>
-          : <button className="back-link" onClick={() => { void supabase?.auth.signOut() }}>Sign out</button>}
+          : <button className="back-link" onClick={() => {
+                // a guest can't sign back in, so make sure they mean it
+                if (isGuest && !window.confirm('Leave guest mode? Your swipes stay saved, but you won’t be able to get back into this guest account.')) return
+                void supabase?.auth.signOut()
+              }}>{isGuest ? 'Leave guest mode' : 'Sign out'}</button>}
       </div>
     </section>
   )

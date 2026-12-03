@@ -117,8 +117,10 @@ export default function SwipePage() {
       else setDragX(0)
     },
   }
-  const halls = current.dining_hall_names?.length ? current.dining_hall_names.join(', ') : sampleDeck ? 'Sample dish' : 'UCLA dining'
-  const diet = current.dietary_tags?.length ? current.dietary_tags.join(', ') : current.cuisine ?? 'no tags'
+  const hallNames = current.dining_hall_names ?? []
+  const halls = hallNames.length > 1 ? `${hallNames[0]} +${hallNames.length - 1} more` : hallNames[0] ?? (sampleDeck ? 'Sample dish' : 'UCLA dining')
+  // ucla only marks vegan, vegetarian and halal, so lots of meat dishes have nothing here
+  const diet = current.dietary_tags?.length ? current.dietary_tags.join(', ') : 'none listed'
   const contains = current.allergens?.length ? current.allergens.join(', ').replace(/_/g, ' ') : current.allergens === null ? 'not listed' : 'no allergens'
 
   const name = current.name.replace(/^Mock /, '')
@@ -146,11 +148,13 @@ export default function SwipePage() {
           <div className="m-card-band top" /><div className="m-card-stripe thin" /><div className="m-card-stripe wide" /><div className="m-card-band bottom" />
           <img className="m-card-fork" src="/figma/fork-outline.png" alt="" aria-hidden="true" />
           <div className="swipe-feedback like-feedback" style={{ opacity: Math.min(1, Math.max(0, dragX / 90)) }}>LIKE</div><div className="swipe-feedback pass-feedback" style={{ opacity: Math.min(1, Math.max(0, -dragX / 90)) }}>PASS</div>
-          <div className="m-label"><span title={name}>{name}</span></div>
-          <FoodImage key={current.id} food={current} size="photo" />
+          <div className="m-card-top">
+            <div className={`m-label${name.length > 34 ? ' tiny' : name.length > 20 ? ' long' : ''}`}><span>{name}</span></div>
+            <FoodImage key={current.id} food={current} size="photo" />
+          </div>
           <p className="m-info-title">Info:</p>
           <ul className="m-info">
-            <li>From - {halls}</li>
+            <li title={hallNames.join(', ')}>From - {halls}</li>
             <li>Diet - {diet}</li>
             <li>Contains - {contains}</li>
           </ul>

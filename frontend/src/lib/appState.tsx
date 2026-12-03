@@ -49,6 +49,7 @@ function readStoredState(): StoredState {
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<StoredState>(readStoredState)
   const [email, setEmail] = useState<string | null>(null)
+  const [isGuest, setIsGuest] = useState(false)
   const foods = mockFoods as Food[]
 
   useEffect(() => {
@@ -68,6 +69,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       if (userId !== session?.user.id) {
         userId = session?.user.id
         setEmail(session?.user.email ?? null)
+        setIsGuest(Boolean(session?.user.is_anonymous))
         setState(DEFAULT_STATE)
         const id = userId
         if (id) {
@@ -76,7 +78,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
             const restrictions = data.dietary_restrictions as string[]
             setState(current => ({
               ...current,
-              displayName: data.display_name || DEFAULT_STATE.displayName,
+              displayName: data.display_name || (session?.user.is_anonymous ? 'Guest' : DEFAULT_STATE.displayName),
               preferences: TASTE_PREFERENCES.filter(item => restrictions.includes(item)),
               avoidances: restrictions.filter(item => item.startsWith('avoid:')).map(item => item.slice(6)).join(', '),
             }))
@@ -106,6 +108,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       avoidances: state.avoidances,
       displayName: state.displayName,
       email,
+      isGuest,
       recordSwipe: (foodId, liked, food) => {
         setState((current) => ({
           ...current,
@@ -143,7 +146,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       resetDemo: () => setState(DEFAULT_STATE),
       restartDeck: () => setState((current) => ({ ...current, swipedIds: [] })),
     }
-  }, [email, foods, state])
+  }, [email, foods, isGuest, state])
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>
 }
