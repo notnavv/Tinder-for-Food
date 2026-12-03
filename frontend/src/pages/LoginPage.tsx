@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { DemoNotice, PageHeader, PaperPanel, PrimaryButton, SecondaryButton } from '../components/ui'
 import { supabase, USE_MOCKS } from '../lib/supabase'
+import GuestButton from '../components/GuestButton'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -95,6 +96,7 @@ export default function LoginPage() {
         setError(null)
         setNotice(null)
       }}>{mode === 'signin' ? 'Create an account' : 'Back to sign in'}</SecondaryButton>}
+      {mode !== 'recovery' && <GuestButton />}
     </section>
   )
 }

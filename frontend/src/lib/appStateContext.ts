@@ -18,6 +18,7 @@ export interface AppStateValue {
   avoidances: string
   displayName: string
   email: string | null
+  isGuest: boolean
   recordSwipe: (foodId: string, liked: boolean, food?: Food) => void
   removeLiked: (foodId: string) => void
   savePreferences: (preferences: TastePreference[], avoidances: string) => Promise<void>

@@ -15,6 +15,10 @@
 .welcome-page .today-card { margin-top: 44px; }
 .preference-grid button { text-transform: capitalize; }
 
+/* guest */
+.guest-link { display: block; margin: 14px auto 0; padding: 8px 12px; border: 0; background: none; color: #7a6352; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.guest-error { text-align: center; }
+
 /* graph paper cards */
 .paper-panel { position: relative; border: 1px solid #b09680; border-radius: 22px; background: rgba(255, 252, 247, .85); overflow: hidden; }
 .paper-panel::before { content: ''; position: absolute; inset: 0; background: url('/figma/grid-paper.png') -70px -230px / 820px auto; opacity: .34; pointer-events: none; }
