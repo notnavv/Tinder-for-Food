@@ -1,6 +1,7 @@
 import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import type { Food } from '../types/contracts'
 import { USE_MOCKS } from '../lib/supabase'
+import { foodArt } from '../lib/foodArt'
 
 export function SectionLabel({ children }: { children: ReactNode }) {
   return <span className="section-label">{children}</span>
@@ -47,7 +48,7 @@ const IMAGE_BY_WORD: Record<string, string> = {
   salad: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80',
 }
 
-function foodImage(food: Food) {
+function foodPhoto(food: Food) {
   if (food.image_url) return food.image_url
   if (!food.name.startsWith('Mock ')) return null
   const name = food.name.toLowerCase()
@@ -57,10 +58,18 @@ function foodImage(food: Food) {
 
 export function FoodImage({ food, size = 'large' }: { food: Food; size?: 'small' | 'large' | 'photo' }) {
   const [failed, setFailed] = useState(false)
-  const src = foodImage(food)
+  const photo = foodPhoto(food)
+  // no real photo yet for most dishes, so show a cartoon of the food instead
+  if (!photo || failed) {
+    return (
+      <div className={`food-image food-image-${size} is-art`}>
+        <img draggable={false} src={foodArt(food.name)} alt={`Cartoon of ${food.name.replace(/^Mock /, '')}`} />
+      </div>
+    )
+  }
   return (
     <div className={`food-image food-image-${size}`}>
-      {src && !failed ? <img draggable={false} src={src} alt={food.image_url ? food.name : 'Illustrative food photo; not the actual UCLA dish'} onError={() => setFailed(true)} /> : <span role="img" aria-label="Dish photo unavailable">{food.name.replace(/^Mock /, '').slice(0, 2).toUpperCase()}</span>}
+      <img draggable={false} src={photo} alt={food.image_url ? food.name : 'Illustrative food photo; not the actual UCLA dish'} onError={() => setFailed(true)} />
     </div>
   )
 }
