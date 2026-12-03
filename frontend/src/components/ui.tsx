@@ -55,7 +55,7 @@ function foodImage(food: Food) {
   return match ? IMAGE_BY_WORD[match] : null
 }
 
-export function FoodImage({ food, size = 'large' }: { food: Food; size?: 'small' | 'large' }) {
+export function FoodImage({ food, size = 'large' }: { food: Food; size?: 'small' | 'large' | 'photo' }) {
   const [failed, setFailed] = useState(false)
   const src = foodImage(food)
   return (
